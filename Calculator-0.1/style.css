@@ -1,0 +1,132 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --btn: #1f2937;
+  --text: #ffffff;
+  --accent: #38bdf8;
+}
+
+.light {
+  --bg: #f1f5f9;
+  --panel: #ffffff;
+  --btn: #e2e8f0;
+  --text: #111;
+  --accent: #2563eb;
+}
+
+body {
+  margin: 0;
+  font-family: Segoe UI, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* APP FRAME */
+.app {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  height: 100vh;
+}
+
+/* CALC */
+.calc {
+  padding: 20px;
+}
+
+/* DISPLAY */
+.display {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 15px;
+}
+
+#expression {
+  text-align: right;
+  opacity: 0.6;
+  min-height: 1.4em;
+  overflow-wrap: anywhere;
+}
+
+#result {
+  text-align: right;
+  font-size: 3rem;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+/* BUTTONS */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  padding: 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--btn);
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: var(--accent);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* HISTORY */
+.history {
+  padding: 20px;
+  background: var(--panel);
+  overflow-y: auto;
+}
+
+.item {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+  .history {
+    display: none;
+  }
+}
+
+/* COMPACT APP LAYOUT */
+*, *::before, *::after { box-sizing: border-box; }
+.app { display: flex; flex-direction: column; max-width: 420px; height: 100vh; height: 100dvh; margin: 0 auto; }
+.calc { padding: 12px; }
+.display { padding: 10px 14px; margin-bottom: 10px; }
+#result { font-size: 2.2rem; }
+.buttons { gap: 6px; }
+button { padding: 0; height: 42px; font-size: 1.05rem; }
+.history { display: block; flex: 1; min-height: 70px; padding: 8px 12px; }
+.history h2 { margin: 0 0 6px; font-size: 0.9rem; }
+.item { padding: 6px 10px; margin-bottom: 4px; overflow-wrap: anywhere; }
+
+/* MOBILE */
+button { touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
+button:active { background: var(--accent); }
+/* stops a button staying highlighted after a tap */
+@media (hover: none) {
+  button:hover { transform: none; background: var(--btn); }
+  button:active { background: var(--accent); }
+}
+.app { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+/* short screens (phone held sideways): let the page scroll */
+@media (max-height: 560px) {
+  .app { height: auto; }
+}
